@@ -15,8 +15,10 @@ def show_menu():
     print("5. Delete Employee")
 
     print("6. Show Statistics")
+    
+    print("7. Export Employees to CSV")
 
-    print("7. Exit")
+    print("8. Exit")
 
 employee_manager.employees = load_employees()
 
@@ -37,5 +39,7 @@ while True:
     elif choice == "6":
         employee_manager.statistics()
     elif choice == "7":
-        print("Goodbye!")
-        break
+        employee_manager.export_employees_csv()
+    elif choice == "8":
+         print("Goodbye!")
+         break

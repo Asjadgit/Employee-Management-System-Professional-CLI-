@@ -1,3 +1,4 @@
+import csv
 from utils import get_valid_int, get_non_empty_input, save_employees
 from employee import Employee
 
@@ -177,3 +178,38 @@ def statistics():
 
     for dept, count in department_counts.items():
          print(f"  {dept:<20} : {count}")
+
+# Export employee records to a CSV file
+def export_employees_csv():
+
+    # Check if employee records exist
+    if not employees:
+        print("No employees to export.")
+        return
+
+    try:
+        # Create the CSV file
+        with open("employees.csv", "w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+
+            # Write column headers
+            writer.writerow([
+                "ID", "Name", "Age",
+                "Department", "Salary", "Skills"
+            ])
+
+            # Write each employee's information
+            for employee in employees:
+                writer.writerow([
+                    employee.employee_id,
+                    employee.employee_name,
+                    employee.employee_age,
+                    employee.employee_department,
+                    employee.salary,
+                    ", ".join(employee.employee_skills)
+                ])
+
+        print("Employee records successfully exported to employees.csv.")
+
+    except OSError as error:
+        print(f"Error exporting employee records: {error}")
