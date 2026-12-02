@@ -224,7 +224,45 @@ def search_employee():
             
     else:
         for employee in employees:
-            if query == employee.employee_name:
+            
+def search_employee():
+    print("--------Search Employee---------")
+
+    # Check if employees exist
+    if not employees:
+        print("No employees added yet.")
+        return
+
+    # Collect and clean search input
+    query = input("Enter Employee ID or Name to search: ").strip()
+
+    # Check for empty input
+    if not query:
+        print("Please enter an employee ID or name.")
+        return
+
+    found = False
+
+    # Search by employee ID
+    if query.isdigit():
+        employee_id = int(query)
+
+        for employee in employees:
+            if employee_id == employee.employee_id:
+                employee.display_employee()
+                found = True
+
+    # Search by partial name, ignoring capitalization
+    else:
+        for employee in employees:
+            if query.lower() in employee.employee_name.lower():
+                employee.display_employee()
+                found = True
+
+    # Display message if no employees match
+    if not found:
+        print("No employees found matching your search.")
+
             # print("No employees added yet.")
                 employee.display_employee()
                 found = True
