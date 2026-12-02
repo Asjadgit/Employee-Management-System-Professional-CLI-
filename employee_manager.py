@@ -45,12 +45,67 @@ def enter_employee_details():
 
 
 
+
 def show_all_employees():
 
     # Check if employees exist
     if not employees:
         print("No employees added yet.")
         return
+
+    # Display sorting options
+    print("\n========== Sort Employees ==========")
+    print("1. View without sorting")
+    print("2. Sort by salary (low to high)")
+    print("3. Sort by salary (high to low)")
+    print("4. Sort by age (youngest to oldest)")
+    print("5. Sort by age (oldest to youngest)")
+    print("6. Sort by department (A-Z)")
+
+    choice = input("Enter your choice: ").strip()
+
+    # Sort employees based on user selection
+    if choice == "1":
+        sorted_employees = employees
+
+    elif choice == "2":
+        sorted_employees = sorted(
+            employees, key=lambda employee: employee.salary
+        )
+
+    elif choice == "3":
+        sorted_employees = sorted(
+            employees, key=lambda employee: employee.salary,
+            reverse=True
+        )
+
+    elif choice == "4":
+        sorted_employees = sorted(
+            employees, key=lambda employee: employee.employee_age
+        )
+
+    elif choice == "5":
+        sorted_employees = sorted(
+            employees, key=lambda employee: employee.employee_age,
+            reverse=True
+        )
+
+    elif choice == "6":
+        sorted_employees = sorted(
+            employees,
+            key=lambda employee: employee.employee_department.lower()
+        )
+
+    else:
+        print("Invalid sorting option. Please try again.")
+        return
+
+    # Display the sorted employee records
+    print("\n========== Employee List ==========")
+
+    for employee in sorted_employees:
+        employee.display_employee()
+
 
     # Display sorting options
     print("\n========== Sort Employees ==========")
